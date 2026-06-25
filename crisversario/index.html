@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Super Cristina World! ✨</title>
+
+<!-- Open Graph / Facebook (WhatsApp, Pinterest, Slack, etc.) -->
+    <meta property="og:title" content="Super Cristina World">
+    <meta property="og:description" content="O mellor videoxogo do mundo! 😎🕹️">
+    <meta property="og:image" content="https://grandio.gal/crisversario/titulo.png">
+    <meta property="og:url" content="https://grandio.gal">
+    <meta property="og:type" content="website">
+    
+
+    <style>
+    body {
+        margin: 0;
+        background: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+    #gameContainer {
+        position: relative;
+        width: 800px;  /* Añadido para limitar el contenedor */
+        height: 400px; /* Añadido para limitar el contenedor */
+    }
+    #gameCanvas {
+        display: block;
+        background: linear-gradient(to bottom, #6b8cff 0%, #87ceeb 100%);
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        width: 100%;   /* Asegura que el canvas ocupe todo el contenedor */
+        height: 100%;  /* Asegura que el canvas ocupe todo el contenedor */
+    }
+        #message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            color: gold;
+            text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            text-align: center;
+        }
+    #dialogue {
+        position: absolute;
+        background: white;
+        padding: 12px 16px;
+        border-radius: 20px;
+        font-size: 18px;
+        max-width: 250px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        opacity: 1;
+        pointer-events: none;
+        z-index: 10;
+        transform: translateX(-50%);
+        bottom: calc(100% + 10px); /* Aparece arriba del jugador */
+        left: 50%;
+        }
+    #dialogue::after {
+        content: '';
+        position: absolute;
+        top: 100%; /* Triángulo en la parte inferior */
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 12px 12px 0;
+        border-style: solid;
+        border-color: white transparent;
+        filter: drop-shadow(0 2px 1px rgba(0,0,0,0.1));
+        }
+    #message .subtext {
+        font-size: 0.6em;
+        display: block;
+        margin-top: 8px;
+        color: #FFF; /* Opcional: blanco para mejor contraste */
+    }
+    #tituloInicial {
+        pointer-events: none; /* Evita que interfiera con clicks */
+    }
+    </style>
+</head>
+<body>
+<div id="gameContainer">
+    <img id="tituloInicial" src="titulo.png" style="
+        position: absolute;
+        width: 60%;
+        left: 50%;
+        top: 20%;
+        transform: translateX(-50%);
+        z-index: 20;
+        opacity: 0;
+        transition: opacity 0.5s;
+    ">
+    <canvas id="gameCanvas"></canvas>
+    <div id="message"></div>
+    <div id="dialogue" class="dialogue-bubble">
+        Hola, soy ✨ Cristina Marquina✨ y quiero mi fieshhhta! 🥳
+    </div>
+</div>
+    
+
+
+    <script src="game.js"></script>
+</body>
+</html>

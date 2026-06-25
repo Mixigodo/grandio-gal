@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="utf-8" />
+  <title>Flipbook de proba</title>
+  <style>
+    html,body { height: 100%; margin: 0; font-family: sans-serif; background: #E9F0F7; color: #000; overflow: hidden;}
+    .container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #flipbook {
+      width: 90%;
+      max-width: 1200px;
+      height: 85%;
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+    }
+    .page img { width: 100%; height: 100%; object-fit: contain; }
+
+    .links {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      z-index: 9999;
+      pointer-events: auto;
+      background: rgba(0,0,0,0.25);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .links a.button {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: #444;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none; 
+      display: inline-block; 
+    }
+    .links a.button:hover { background: #666; }
+    .links a.button:active { transform: translateY(1px); }
+    .controls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      z-index: 9999;
+      pointer-events: auto;
+      background: rgb(255, 255, 255);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .controls button, .controls a.button {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: #E9F0F7;
+      color: #000;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .controls a.button { text-decoration: none; display: inline-block; }
+    .controls button:hover, .controls a.button:hover { background: #b2c4ff; }
+    .controls button:active { transform: translateY(1px); }
+    #pageInfo { min-width: 120px; text-align: center; }
+    .book-wrap { position: relative; width: 90%; max-width: 1200px; height: 85%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="book-wrap">
+      <div id="flipbook"></div>
+      
+      <div class="controls" id="controls">
+        <button id="prevBtn" type="button">⬅️</button>
+        <span id="pageInfo">Páxina 1 / 26</span>
+        <button id="nextBtn" type="button">➡️</button>
+        <a id="downBtn" class="button" href="./recursos/UD2-ProcesosPostimpresion_v1.pdf" download>Descarga</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./recursos/page-flip.browser.js"></script>
+  <script>
+    const totalPages = 25;
+    const folder = "imaxes/";
+
+    const flipbookEl = document.getElementById('flipbook');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageInfo = document.getElementById('pageInfo');
+
+    const pageFlip = new St.PageFlip(flipbookEl, {
+      width: 800,
+      height: 1100,
+      size: "stretch",
+      minWidth: 315,
+      minHeight: 400,
+      maxWidth: 2000,
+      maxHeight: 2500,
+      drawShadow: true,
+      flippingTime: 750,
+      showCover: false
+    });
+
+    const pages = [];
+    for (let i = 0; i <= totalPages; i++) {
+      const num = String(i).padStart(2, '0');
+      const div = document.createElement('div');
+      div.className = 'page';
+      div.innerHTML = `<img src="${folder}imaxe${num}.jpg" alt="Páxina ${i}">`;
+      pages.push(div);
+    }
+
+    pageFlip.loadFromHTML(pages);
+
+    function updatePageInfo() {
+      try {
+        const idx = pageFlip.getCurrentPageIndex();
+        const count = pageFlip.getPageCount();
+        pageInfo.textContent = `Páxina ${idx + 1} / ${count}`;
+      } catch (err) {
+        pageInfo.textContent = `Páxina ? / ${totalPages}`;
+      }
+    }
+
+    (function attachControlsWhenReady() {
+      requestAnimationFrame(() => {
+        prevBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          console.log('prevBtn: click');
+          pageFlip.flipPrev(); 
+          updatePageInfo();
+        });
+
+        nextBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          console.log('nextBtn: click');
+          pageFlip.flipNext();
+          updatePageInfo();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { pageFlip.flipPrev(); updatePageInfo(); }
+          else if (e.key === 'ArrowRight') { pageFlip.flipNext(); updatePageInfo(); }
+        });
+
+        pageFlip.on('flip', (evt) => {
+          updatePageInfo();
+        });
+
+        updatePageInfo();
+      });
+    })();
+  </script>
+</body>
+</html>
+

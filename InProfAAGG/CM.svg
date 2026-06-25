@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 141.73 85.04">
+  <!-- Generator: Adobe Illustrator 29.0.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 192)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #fff;
+      }
+
+      .st1 {
+        stroke: #1d1d1b;
+        stroke-miterlimit: 10;
+        stroke-width: .5px;
+      }
+
+      .st1, .st2 {
+        fill: #1d1d1b;
+      }
+
+      .st3 {
+        fill: #009ee3;
+      }
+
+      .st4 {
+        fill: #e6007e;
+      }
+
+      .st2 {
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+        font-size: 12px;
+      }
+    </style>
+  </defs>
+  <path class="st3" d="M72.71,55.07c-4.51,3.18-10.01,5.05-15.95,5.05-15.28,0-27.67-12.39-27.67-27.67S41.48,4.79,56.76,4.79c5.94,0,11.44,1.87,15.95,5.05-7.1,5-11.73,13.27-11.73,22.61s4.63,17.61,11.73,22.61Z"/>
+  <path class="st0" d="M84.43,32.46c0,9.34-4.63,17.6-11.72,22.61-7.1-5-11.73-13.27-11.73-22.61s4.63-17.61,11.73-22.61c7.09,5.01,11.72,13.27,11.72,22.61Z"/>
+  <path class="st4" d="M116.32,32.46c0,15.28-12.39,27.67-27.67,27.67-5.94,0-11.44-1.87-15.95-5.05,7.09-5.01,11.72-13.27,11.72-22.61s-4.63-17.6-11.72-22.61c4.51-3.18,10.01-5.05,15.95-5.05,15.28,0,27.67,12.39,27.67,27.67Z"/>
+  <line class="st1" x1="73.99" y1="44.38" x2="98.48" y2="79.01"/>
+  <text class="st2" transform="translate(99.77 82.13)"><tspan x="0" y="0">?</tspan></text>
+</svg>
